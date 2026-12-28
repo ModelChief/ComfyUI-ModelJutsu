@@ -220,7 +220,7 @@ async function savePictures(images) {
 app.registerExtension({
   name: "ModelJutsu.PromptMaker",
   async beforeRegisterNodeDef(nodeType, nodeData) {
-    if (nodeData.name !== "ModelJutsuPlan" || !nodeData.input?.required?.text) return;
+    if (!["ModelJutsuPlan", "ModelJutsuPlanOllama"].includes(nodeData.name) || !nodeData.input?.required?.text) return;
     const find = (node, name) => node.widgets?.find((w) => w.name === name);
 
     function refresh(node) {
